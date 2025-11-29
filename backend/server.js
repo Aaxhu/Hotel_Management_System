@@ -9,23 +9,32 @@ const bookingRoutes = require('./routes/bookingRoutes');
 const statsRoutes = require('./routes/statsRoutes');
 const guestRoutes = require('./routes/guestRoutes');
 
-
 const app = express();
 
-
+// connect to MongoDB Atlas
 connectDB();
 
+// CORS: allow local dev + deployed frontend
+const allowedOrigins = [
+  'http://localhost:5173',
+  'https://hotel-management-system-cyan-nine.vercel.app',
+];
 
-app.use(cors());
+app.use(
+  cors({
+    origin: allowedOrigins,
+  })
+);
+
+// Parse JSON bodies
 app.use(express.json());
 
-
+// Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/rooms', roomRoutes);
 app.use('/api/bookings', bookingRoutes);
 app.use('/api/stats', statsRoutes);
-app.use('/api/guests', guestRoutes); 
-
+app.use('/api/guests', guestRoutes);
 
 app.get('/', (req, res) => {
   res.send('Hotel Management API is running');
